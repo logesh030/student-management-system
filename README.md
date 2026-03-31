@@ -30,6 +30,9 @@ A Java-based backend application using JDBC and MySQL to manage student records.
 
 4. Update DB credentials in code
 5. Run the program
+   
+## 📷 Output Screenshot
+![Output](output.png)
 
 ## 👨‍💻 Author
 Logesh
