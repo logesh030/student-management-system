@@ -11,7 +11,7 @@ public student(Connection connection,Scanner scanner)
 }
 public boolean login(String email,String pin)
 {
-	String query="SELECT*FROM user1 WHERE email=? AND security_pin=?";
+	String query="SELECT*FROM users WHERE email=? AND security_pin=?";
 	try
 	{
 		PreparedStatement ps=connection.prepareStatement(query);
@@ -28,7 +28,7 @@ public boolean login(String email,String pin)
 }
 public boolean emailexists(String email)
 {
-	String query="SELECT*FROM user1 WHERE email=?";
+	String query="SELECT*FROM users WHERE email=?";
 	try
 	{
 		PreparedStatement ps=connection.prepareStatement(query);
@@ -51,7 +51,7 @@ public void add_student()
 	scanner.nextLine();
 	System.out.println("Enter the course name:");
 	String course=scanner.nextLine();
-	String query="INSERT INTO student(name,age,course) VALUES(?,?,?)";
+	String query="INSERT INTO students(name,age,course) VALUES(?,?,?)";
 	try
 	{
 		PreparedStatement ps=connection.prepareStatement(query);
@@ -71,7 +71,7 @@ public void view_student()
 {
 	System.out.println("Enter the student id:");
 	int id=scanner.nextInt();
-	String query="SELECT*FROM student WHERE id=?";
+	String query="SELECT*FROM students WHERE id=?";
 	try
 	{
 		PreparedStatement ps=connection.prepareStatement(query);
@@ -116,7 +116,7 @@ public void update_student()
 		case 1:
 			System.out.println("Enter the new name:");
 			String name=scanner.nextLine();
-			query="UPDATE student SET name=? WHERE id=?";
+			query="UPDATE students SET name=? WHERE id=?";
 			ps=connection.prepareStatement(query);
 			ps.setString(1, name);
 			ps.setInt(2, id);
@@ -125,7 +125,7 @@ public void update_student()
 			System.out.println("Enter the new age:");
 			int age=scanner.nextInt();
 			scanner.nextLine();
-			query="UPDATE student SET age=? WHERE id=?";
+			query="UPDATE students SET age=? WHERE id=?";
 			ps=connection.prepareStatement(query);
 			ps.setInt(1, age);
 			ps.setInt(2, id);
@@ -133,7 +133,7 @@ public void update_student()
 		case 3:
 			System.out.println("Enter the new course name:");
 			String course=scanner.nextLine();
-			query="UPDATE student SET course=? WHERE id=?";
+			query="UPDATE students SET course=? WHERE id=?";
 			ps=connection.prepareStatement(query);
 			ps.setString(1, course);
 			ps.setInt(2, id);
@@ -165,7 +165,7 @@ public void delete_student()
 {
 	System.out.println("Enter the student id for deleting:");
 	int id=scanner.nextInt();
-	String query="DELETE FROM student WHERE id=? ";
+	String query="DELETE FROM students WHERE id=? ";
 	try
 	{
 	PreparedStatement ps=connection.prepareStatement(query);
@@ -191,7 +191,7 @@ try
 
 {
 	Class.forName("com.mysql.cj.jdbc.Driver");
-	Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/ts36","root","Logesh@030");
+	Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/ts36","root","password");
 	Scanner scanner=new Scanner(System.in);
 	student s=new student(con,scanner);
 	System.out.println("Enter the email:");
